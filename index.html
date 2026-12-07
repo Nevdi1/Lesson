@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="uk">
 
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Plan Lekcji</title>
+		<title>Розклад уроків</title>
 		<link rel="stylesheet" href="style.css">
 	</head>
 
@@ -12,26 +12,26 @@
 		<div class="container">
 			<aside class="sidebar">
 				<nav class="nav-links">
-					<a href="#" id="link-TP" class="active" onclick="switchPlan('TP')">TP</a>
-					<a href="#" id="link-TI" onclick="switchPlan('TI')">TI</a>
+					<a href="#" id="link-A1" class="active" onclick="switchPlan('A1'); return false;">A1</a>
+					<a href="#" id="link-A2" onclick="switchPlan('A2'); return false;">A2</a>
 				</nav>
 				<div class="school-logos">
-					<a id="timetable-link" href="https://zsppuck.edupage.org/timetable/view.php?num=104&class=-334" target="_blank" class="logo-btn">🏫</a>
-					<a href="https://zsppuck.edupage.org/substitution/" target="_blank" class="logo-btn">🎓</a>
+					<a id="timetable-link" href="https://nz.ua/schedule/diary" target="_blank" class="logo-btn">🏫</a>
+					<a href="https://nz.ua/schedule/index" target="_blank" class="logo-btn">🎓</a>
 				</div>
 			</aside>
 
 			<main class="content">
 				<header class="header">
-					<h1 id="page-title">TP</h1>
+					<h1 id="page-title">A1</h1>
 				</header>
 
 				<div class="days-grid">
-					<button class="day-btn" onclick="showDay('pn')">Pn</button>
-					<button class="day-btn" onclick="showDay('wt')">Wt</button>
-					<button class="day-btn" onclick="showDay('sr')">Śr</button>
-					<button class="day-btn" onclick="showDay('cz')">Cz</button>
-					<button class="day-btn" onclick="showDay('pi')">Pi</button>
+					<button class="day-btn" data-day="pn" onclick="showDay('pn')">Пн</button>
+					<button class="day-btn" data-day="wt" onclick="showDay('wt')">Вт</button>
+					<button class="day-btn" data-day="sr" onclick="showDay('sr')">Ср</button>
+					<button class="day-btn" data-day="cz" onclick="showDay('cz')">Чт</button>
+					<button class="day-btn" data-day="pi" onclick="showDay('pi')">Пт</button>
 				</div>
 
 				<div id="schedule-data" class="schedule-container"></div>
@@ -40,79 +40,123 @@
 		</div>
 
 		<script>
-			const plans = {
-				'TP': {
-					'pn': [{ n: 3, t: '09:45', m: 'R', r: '207 C', c: 'purple' }, { n: 4, t: '10:40', m: 'WF', r: 'SG7', c: 'green' }, { n: 5, t: '11:40', m: 'M', r: '104 C', c: 'purple' }, { n: 6, t: '12:35', m: 'M', r: '104 C', c: 'purple' }, { n: 7, t: '13:30', m: 'WF', r: 'SG7', c: 'green' }, { n: 8, t: '14:20', m: 'BIZ', r: '017 C', c: 'orange' }],
-					'wt': [{ n: 1, t: '08:00', m: 'G3D', r: '113 A', c: 'green' }, { n: 2, t: '08:50', m: 'WIAI', r: '114 A', c: 'green' }, { n: 3, t: '09:45', m: 'PAI', r: '114 A', c: 'green' }, { n: 4, t: '10:40', m: 'PAI', r: '114 A', c: 'green' }, { n: 5, t: '11:40', m: 'ZZW', r: '202 C', c: 'orange' }, { n: 6, t: '12:35', m: 'ADB', r: '111 A', c: 'green' }, { n: 7, t: '13:30', m: 'WIAI', r: '114 A', c: 'green' }, { n: 8, t: '14:20', m: 'JP', r: '109 A', c: 'orange' }, { n: 9, t: '15:10', m: 'CH', r: '105 C', c: 'green' }],
-					'sr': [{ n: 1, t: '08:00', m: 'ADB', r: '111 A', c: 'green' }, { n: 2, t: '08:50', m: 'PAI', r: '114 A', c: 'green' }, { n: 3, t: '09:45', m: 'PAI', r: '114 A', c: 'green' }, { n: 4, t: '10:40', m: 'EO', r: '019 C', c: 'green' }, { n: 5, t: '11:40', m: 'M', r: '104 C', c: 'purple' }, { n: 6, t: '12:35', m: 'I', r: '111 A', c: 'green' }, { n: 7, t: '13:30', m: 'JN', r: '109 C', c: 'green' }, { n: 8, t: '14:20', m: 'H', r: '016 C', c: 'green' }, { n: 9, t: '15:10', m: 'JA', r: '110 C', c: 'purple' }],
-					'cz': [{ n: 2, t: '08:50', m: 'G3D', r: '113 A', c: 'green' }, { n: 3, t: '09:45', m: 'Ed zdr', r: '017 C', c: 'orange' }, { n: 4, t: '10:40', m: 'WF', r: 'SG7', c: 'green' }, { n: 5, t: '11:40', m: 'B', r: '205 C', c: 'green' }, { n: 6, t: '12:35', m: 'M', r: '104 C', c: 'purple' }, { n: 7, t: '13:30', m: 'JP', r: '109 A', c: 'orange' }, { n: 8, t: '14:20', m: 'JP', r: '109 A', c: 'orange' }],
-					'pi': [{ n: 3, t: '09:45', m: 'G', r: '105 C', c: 'green' }, { n: 4, t: '10:40', m: 'F', r: '107 A', c: 'orange' }, { n: 5, t: '11:40', m: 'JN', r: '109 C', c: 'green' }, { n: 6, t: '12:35', m: 'SBD', r: '111 A', c: 'green' }, { n: 7, t: '13:30', m: 'SBD', r: '111 A', c: 'green' }, { n: 8, t: '14:20', m: 'JA', r: '207 C', c: 'purple' }]
-				},
-				'TI': {
-					'pn': [{ n: 1, t: '08:00', m: 'JA', r: '108 C', c: 'purple' }, { n: 2, t: '08:50', m: 'I', r: '106 C', c: 'green' }, { n: 3, t: '09:45', m: 'R', r: '207 C', c: 'purple' }, { n: 4, t: '10:40', m: 'WF', r: 'SG7', c: 'green' }, { n: 5, t: '11:40', m: 'M', r: '104 C', c: 'purple' }, { n: 6, t: '12:35', m: 'M', r: '104 C', c: 'purple' }, { n: 7, t: '13:30', m: 'WF', r: 'SG7', c: 'green' }, { n: 8, t: '14:20', m: 'BIZ', r: '017 C', c: 'orange' }],
-					'wt': [{ n: 2, t: '08:50', m: 'SO', r: '202 C', c: 'green' }, { n: 3, t: '09:45', m: 'SK', r: '112 A', c: 'green' }, { n: 4, t: '10:40', m: 'SK', r: '112 A', c: 'green' }, { n: 5, t: '11:40', m: 'ZZW', r: '202 C', c: 'orange' }, { n: 6, t: '12:35', m: 'DINU TK', r: '106 C', c: 'green' }, { n: 7, t: '13:30', m: 'DINU TK', r: '106 C', c: 'green' }, { n: 8, t: '14:20', m: 'JP', r: '109 A', c: 'orange' }, { n: 9, t: '15:10', m: 'CH', r: '105 C', c: 'green' }],
-					'sr': [{ n: 1, t: '08:00', m: 'SO', r: '002 A', c: 'green' }, { n: 2, t: '08:50', m: 'UTKiZ BHP', r: '002 A', c: 'green' }, { n: 3, t: '09:45', m: 'BSK', r: '112 A', c: 'green' }, { n: 4, t: '10:40', m: 'EO', r: '019 C', c: 'green' }, { n: 5, t: '11:40', m: 'M', r: '104 C', c: 'purple' }, { n: 6, t: '12:35', m: 'PiML SK', r: '112 A', c: 'green' }, { n: 7, t: '13:30', m: 'PiML SK', r: '112 A', c: 'green' }, { n: 8, t: '14:20', m: 'H', r: '016 C', c: 'green' }, { n: 9, t: '15:10', m: 'JN', r: '202 C', c: 'orange' }],
-					'cz': [{ n: 3, t: '09:45', m: 'Ed zdr', r: '017 C', c: 'orange' }, { n: 4, t: '10:40', m: 'WF', r: 'SG7', c: 'green' }, { n: 5, t: '11:40', m: 'B', r: '205 C', c: 'green' }, { n: 6, t: '12:35', m: 'M', r: '104 C', c: 'purple' }, { n: 7, t: '13:30', m: 'JP', r: '109 A', c: 'orange' }, { n: 8, t: '14:20', m: 'JP', r: '109 A', c: 'orange' }],
-					'pi': [{ n: 3, t: '09:45', m: 'G', r: '105 C', c: 'green' }, { n: 4, t: '10:40', m: 'F', r: '107 A', c: 'orange' }, { n: 5, t: '11:40', m: 'JN', r: '202 C', c: 'orange' }, { n: 6, t: '12:35', m: 'BSK', r: '112 A', c: 'green' }, { n: 7, t: '13:30', m: 'PiML SK', r: '112 A', c: 'green' }, { n: 8, t: '14:20', m: 'JA', r: '108 C', c: 'purple' }]
-				}
+			// Предметы по дням (один и тот же набор для обеих смен)
+			const subjects = {
+				pn: ['Фіз.', 'Англ.', 'Укр. мова', 'Укр. літ.', 'Біол.', 'Алг.', 'Фіз-ра'],
+				wt: ['Хім.', 'Геом.', 'Мист.', 'Інф.', 'Геом.', 'Геогр.', 'Зар. літ.'],
+				sr: ['Іст. Укр.', 'Англ.', 'Алг.', 'Зах. Укр.', 'Укр. літ.', 'Мист.', 'Алг.', 'Фіз-ра'],
+				cz: ['Фіз.', 'Англ.', 'Хім.', 'Алг.', 'Алг.', 'Укр. мова', 'Астр.'],
+				pi: ['Біол.', 'Фіз.', 'Всесв. іст.', 'Алг.', 'Зах. Укр.', 'Геом.', 'Фіз-ра']
+			};
+
+			// Учителя по предметам
+			const teachers = {
+				'Фіз.': 'Шимберська Тетяна Анатоліївна',
+				'Хім.': 'Шпилякова Світлана Олександрівна',
+				'Іст. Укр.': 'Скупинська Вікторія Сергіївна',
+				'Біол.': 'Шпилякова Світлана Олександрівна',
+				'Англ.': 'Чопей Ірина Петрівна',
+				'Геом.': 'Лавська Юлія Іванівна',
+				'Укр. мова': 'Савелова Тамара Вікторівна',
+				'Мист.': 'Бут Надія Миколаївна',
+				'Алг.': 'Лавська Юлія Іванівна',
+				'Всесв. іст.': 'Скупинська Вікторія Сергіївна',
+				'Укр. літ.': 'Бут Надія Миколаївна',
+				'Інф.': 'Яцків Любов Йосафатівна',
+				'Зах. Укр.': 'Крушеницька Тетяна Іванівна',
+				'Геогр.': 'Хомич Руслан Іванович',
+				'Фіз-ра': 'Ковальчук Михайло Іванович',
+				'Зар. літ.': 'Вовк Тетяна Степанівна',
+				'Астр.': 'Шимберська Тетяна Анатоліївна'
+			};
+
+			// Расписание звонков: A1 — I смена, A2 — II смена. Уроки 6–8 асинхронно.
+			const bells = {
+				'A1': ['08:30-09:00', '09:20-09:50', '10:10-10:40', '11:00-11:30', '11:50-12:20'],
+				'A2': ['12:40-13:10', '13:30-14:00', '14:20-14:50', '15:00-15:30', '15:35-16:05']
 			};
 
 			const timetableLinks = {
-				'TP': 'https://zsppuck.edupage.org/timetable/view.php?num=104&class=-334',
-				'TI': 'https://zsppuck.edupage.org/timetable/view.php?num=104&class=-353',
+				'A1': 'https://nz.ua/schedule/index',
+				'A2': 'https://nz.ua/schedule/index'
 			};
 
-			let currentPlan = 'TP';
+			const colorOf = (m) => {
+				if (/^(Алг|Геом|Фіз\.|Хім|Біол|Геогр|Астр|Інф)/.test(m)) return 'purple';
+				if (/^(Укр\. мова|Укр\. літ|Англ|Зар\. літ|Іст|Всесв)/.test(m)) return 'orange';
+				return 'green';
+			};
+
+			let currentPlan = 'A1';
 			let currentDay = getCurrentDayId();
 
 			function getCurrentDayId() {
+				// 0 = воскресенье ... 6 = суббота; в выходные показываем пятницу
 				const days = ['pi', 'pn', 'wt', 'sr', 'cz', 'pi', 'pi'];
-				const dayIndex = new Date().getDay();
-				return days[dayIndex];
+				return days[new Date().getDay()];
 			}
+
+			const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 
 			function render() {
 				const container = document.getElementById('schedule-data');
 				container.innerHTML = '';
-				const lessons = plans[currentPlan][currentDay] || [];
+				const list = subjects[currentDay] || [];
 				const now = new Date();
 				const currentMinutes = now.getHours() * 60 + now.getMinutes();
+				const isToday = currentDay === getCurrentDayId();
 
-				lessons.forEach(l => {
+				list.forEach((m, i) => {
+					const n = i + 1;
 					const div = document.createElement('div');
-					const [hours, minutes] = l.t.split(':').map(Number);
-					const startTotalMinutes = hours * 60 + minutes;
-					const endTotalMinutes = startTotalMinutes + 45;
+					const slot = bells[currentPlan][i]; // undefined для 6–8 уроков
+					let html = `<span>${m}</span>`;
+					let isActive = false;
 
-					const endHours = Math.floor(endTotalMinutes / 60);
-					const endMins = endTotalMinutes % 60;
-					const endTimeStr = `${endHours}:${endMins < 10 ? '0' + endMins : endMins}`;
-
-					const isActive = currentMinutes >= startTotalMinutes && currentMinutes < endTotalMinutes;
-					const isBreak = currentMinutes < startTotalMinutes && currentMinutes >= (startTotalMinutes - 10);
-
-					div.className = `lesson ${l.c} ${isActive ? 'active-now' : ''}`;
-					div.setAttribute('data-num', l.n);
-					div.setAttribute('data-time', `${l.t} — ${endTimeStr}`);
-
-					let html = `<span>${l.m}</span>`;
-					if (isActive) {
-						const timeLeft = endTotalMinutes - currentMinutes;
-						html += `<div class="timer">До конца: ${timeLeft} мин</div>`;
-					} else if (isBreak) {
-						const timeUntil = startTotalMinutes - currentMinutes;
-						html += `<div class="timer break">До начала: ${timeUntil} мин</div>`;
+					if (slot) {
+						const [start, end] = slot.split('-');
+						const s = toMin(start), e = toMin(end);
+						isActive = isToday && currentMinutes >= s && currentMinutes < e;
+						const isBreak = isToday && currentMinutes < s && currentMinutes >= s - 10;
+						div.setAttribute('data-time', `${start} — ${end}`);
+						if (isActive) {
+							html += `<div class="timer">До конца: ${e - currentMinutes} мин</div>`;
+						} else if (isBreak) {
+							html += `<div class="timer break">До начала: ${s - currentMinutes} мин</div>`;
+						}
+					} else {
+						div.setAttribute('data-time', 'асинхронно');
 					}
 
+					div.className = `lesson ${colorOf(m)} ${isActive ? 'active-now' : ''}`;
+					div.setAttribute('data-num', n);
 					div.innerHTML = html;
-					div.onclick = () => toggleRoom(l.r);
+					div.onclick = () => toggleTeacher(m);
 					container.appendChild(div);
+				});
+			}
+
+			function toggleTeacher(subject) {
+				const popup = document.getElementById('room-info');
+				const span = popup.querySelector('span');
+				const text = teachers[subject] || 'Вчитель не вказаний';
+				if (popup.classList.contains('show') && span.innerText === text) {
+					popup.classList.remove('show');
+				} else {
+					span.innerText = text;
+					popup.classList.add('show');
+				}
+			}
+
+			function updateActiveButtons() {
+				document.querySelectorAll('.day-btn').forEach(b => {
+					b.classList.toggle('active', b.dataset.day === currentDay);
 				});
 			}
 
 			function switchPlan(id) {
 				currentPlan = id;
-				localStorage.setItem('currentPlan', id);
+				try { localStorage.setItem('currentPlan', id); } catch (e) { }
 				document.getElementById('page-title').innerText = id;
 				document.getElementById('timetable-link').href = timetableLinks[id];
 				document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
@@ -122,31 +166,16 @@
 
 			function showDay(day) {
 				currentDay = day;
-				const dayMap = { pn: 'pn', wt: 'wt', sr: 'śr', cz: 'cz', pi: 'pi' };
-				document.querySelectorAll('.day-btn').forEach(b => {
-					b.classList.toggle('active', b.innerText.toLowerCase() === dayMap[day]);
-				});
+				document.getElementById('room-info').classList.remove('show');
+				updateActiveButtons();
 				render();
 			}
 
-			function toggleRoom(room) {
-				const popup = document.getElementById('room-info');
-				const span = popup.querySelector('span');
-				if (popup.classList.contains('show') && span.innerText === room) {
-					popup.classList.remove('show');
-				} else {
-					span.innerText = room;
-					popup.classList.add('show');
-				}
-			}
-
 			window.onload = () => {
-				const savedPlan = localStorage.getItem('currentPlan');
-				currentPlan = (savedPlan && plans[savedPlan]) ? savedPlan : 'TP';
-				document.getElementById('timetable-link').href = timetableLinks[currentPlan];
-				document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-				document.getElementById('link-' + currentPlan).classList.add('active');
-				document.getElementById('page-title').innerText = currentPlan;
+				let saved = null;
+				try { saved = localStorage.getItem('currentPlan'); } catch (e) { }
+				// старые значения TP/TI сбрасываются на A1
+				switchPlan(saved && bells[saved] ? saved : 'A1');
 				showDay(currentDay);
 				setInterval(render, 30000);
 			};
