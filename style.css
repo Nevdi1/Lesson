@@ -278,7 +278,7 @@ body {
 
 	.sidebar {
 		width: 100%;
-		height: 60px;
+		height: 65px;
 		flex-direction: row;
 		padding: 0 20px;
 		border-right: none;
@@ -325,4 +325,24 @@ body {
 		bottom: 35px;
 		right: 15px;
 	}
+}
+
+/* Асинхронные уроки: зачёркнуто, без подсветки */
+.lesson.async {
+	border-left-color: var(--secondary);
+	opacity: 0.55;
+}
+
+.lesson.async:hover {
+	background: var(--card);
+}
+
+.lesson.async span {
+	text-decoration: line-through;
+	font-weight: 400;
+	color: var(--paragraph);
+}
+
+.lesson.async::before {
+	color: var(--secondary);
 }

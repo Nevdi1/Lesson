@@ -12,18 +12,19 @@
 		<div class="container">
 			<aside class="sidebar">
 				<nav class="nav-links">
-					<a href="#" id="link-A1" class="active" onclick="switchPlan('A1'); return false;">A1</a>
-					<a href="#" id="link-A2" onclick="switchPlan('A2'); return false;">A2</a>
+					<a href="#" id="link-Ш1" class="active" onclick="switchPlan('Ш1'); return false;">Ш1</a>
+					<a href="#" id="link-Ш2" onclick="switchPlan('Ш2'); return false;">Ш2</a>
+					<a href="#" id="link-Д" onclick="switchPlan('Д'); return false;">Д</a>
 				</nav>
 				<div class="school-logos">
 					<a id="timetable-link" href="https://nz.ua/schedule/diary" target="_blank" class="logo-btn">🏫</a>
-					<a href="https://nz.ua/schedule/index" target="_blank" class="logo-btn">🎓</a>
+					<a href="https://nz.ua/dashboard/news" target="_blank" class="logo-btn">🎓</a>
 				</div>
 			</aside>
 
 			<main class="content">
 				<header class="header">
-					<h1 id="page-title">A1</h1>
+					<h1 id="page-title">Ш1</h1>
 				</header>
 
 				<div class="days-grid">
@@ -40,54 +41,68 @@
 		</div>
 
 		<script>
-			// Предметы по дням (один и тот же набор для обеих смен)
-			const subjects = {
-				pn: ['Фіз.', 'Англ.', 'Укр. мова', 'Укр. літ.', 'Біол.', 'Алг.', 'Фіз-ра'],
-				wt: ['Хім.', 'Геом.', 'Мист.', 'Інф.', 'Геом.', 'Геогр.', 'Зар. літ.'],
-				sr: ['Іст. Укр.', 'Англ.', 'Алг.', 'Зах. Укр.', 'Укр. літ.', 'Мист.', 'Алг.', 'Фіз-ра'],
-				cz: ['Фіз.', 'Англ.', 'Хім.', 'Алг.', 'Алг.', 'Укр. мова', 'Астр.'],
-				pi: ['Біол.', 'Фіз.', 'Всесв. іст.', 'Алг.', 'Зах. Укр.', 'Геом.', 'Фіз-ра']
+			// Ш — офлайн (школа), Д — дистанційно.
+			// Ш1 — I зміна, Ш2 — II зміна (однаковий розклад предметів, різні дзвінки).
+			// Уроки офлайн-плану, що стоять після кількості дзвінків (6–7), — асинхронні.
+			const offline = {
+				pn: ['Фіз', 'Укр мова', 'Алг', 'Укр мова', 'Біол', 'Англ', 'Укр літ'],
+				wt: ['Зар літ', 'Мист', 'Хім', 'Інф', 'Геом', 'Геогр', 'Геом'],
+				sr: ['Іст Укр', 'Англ', 'Алг', 'Алг', 'Укр літ', 'Мист', 'Зах Укр'],
+				cz: ['Фіз', 'Англ', 'Хім', 'Алг', 'Алг', 'Укр мова', 'Астр'],
+				pi: ['Біол', 'Іст Укр', 'Алг', 'Фіз', 'Геом', 'Зах Укр', 'Фіз-ра']
 			};
+
+			const distance = {
+				pn: ['Фіз', 'Англ', 'Укр мова', 'Укр літ', 'Біол', 'Алг', 'Фіз-ра'],
+				wt: ['Хім', 'Геом', 'Мист', 'Інф', 'Геом', 'Геогр', 'Зар літ'],
+				sr: ['Іст Укр', 'Англ', 'Алг', 'Зах Укр', 'Укр літ', 'Мист', 'Алг', 'Фіз-ра'],
+				cz: ['Фіз', 'Англ', 'Хім', 'Алг', 'Алг', 'Укр мова', 'Астр'],
+				pi: ['Біол', 'Фіз', 'Всесв іст', 'Алг', 'Зах Укр', 'Геом', 'Фіз-ра']
+			};
+
+			const plans = { 'Ш1': offline, 'Ш2': offline, 'Д': distance };
 
 			// Учителя по предметам
 			const teachers = {
-				'Фіз.': 'Шимберська Тетяна Анатоліївна',
-				'Хім.': 'Шпилякова Світлана Олександрівна',
-				'Іст. Укр.': 'Скупинська Вікторія Сергіївна',
-				'Біол.': 'Шпилякова Світлана Олександрівна',
-				'Англ.': 'Чопей Ірина Петрівна',
-				'Геом.': 'Лавська Юлія Іванівна',
-				'Укр. мова': 'Савелова Тамара Вікторівна',
-				'Мист.': 'Бут Надія Миколаївна',
-				'Алг.': 'Лавська Юлія Іванівна',
-				'Всесв. іст.': 'Скупинська Вікторія Сергіївна',
-				'Укр. літ.': 'Бут Надія Миколаївна',
-				'Інф.': 'Яцків Любов Йосафатівна',
-				'Зах. Укр.': 'Крушеницька Тетяна Іванівна',
-				'Геогр.': 'Хомич Руслан Іванович',
+				'Фіз': 'Шимберська Тетяна Анатоліївна',
+				'Хім': 'Шпилякова Світлана Олександрівна',
+				'Іст Укр': 'Скупинська Вікторія Сергіївна',
+				'Біол': 'Шпилякова Світлана Олександрівна',
+				'Англ': 'Чопей Ірина Петрівна',
+				'Геом': 'Лавська Юлія Іванівна',
+				'Укр мова': 'Савелова Тамара Вікторівна',
+				'Мист': 'Бут Надія Миколаївна',
+				'Алг': 'Лавська Юлія Іванівна',
+				'Всесв іст': 'Скупинська Вікторія Сергіївна',
+				'Укр літ': 'Бут Надія Миколаївна',
+				'Інф': 'Яцків Любов Йосафатівна',
+				'Зах Укр': 'Крушеницька Тетяна Іванівна',
+				'Геогр': 'Хомич Руслан Іванович',
 				'Фіз-ра': 'Ковальчук Михайло Іванович',
-				'Зар. літ.': 'Вовк Тетяна Степанівна',
-				'Астр.': 'Шимберська Тетяна Анатоліївна'
+				'Зар літ': 'Вовк Тетяна Степанівна',
+				'Астр': 'Шимберська Тетяна Анатоліївна'
 			};
 
-			// Расписание звонков: A1 — I смена, A2 — II смена. Уроки 6–8 асинхронно.
+			// Дзвінки. Уроки без дзвінка (6–8 в офлайні) — асинхронні.
 			const bells = {
-				'A1': ['08:30-09:00', '09:20-09:50', '10:10-10:40', '11:00-11:30', '11:50-12:20'],
-				'A2': ['12:40-13:10', '13:30-14:00', '14:20-14:50', '15:00-15:30', '15:35-16:05']
+				'Ш1': ['08:30-09:00', '09:20-09:50', '10:10-10:40', '11:00-11:30', '11:50-12:20'],
+				'Ш2': ['12:40-13:10', '13:30-14:00', '14:20-14:50', '15:00-15:30', '15:35-16:05'],
+				'Д': ['08:30-09:00', '09:10-09:40', '09:50-10:20', '10:30-11:00', '11:10-11:40', '11:50-12:20', '12:30-13:00', '13:10-13:40']
 			};
 
 			const timetableLinks = {
-				'A1': 'https://nz.ua/schedule/index',
-				'A2': 'https://nz.ua/schedule/index'
+				'Ш1': 'https://nz.ua/schedule/index',
+				'Ш2': 'https://nz.ua/schedule/index',
+				'Д': 'https://nz.ua/schedule/index'
 			};
 
 			const colorOf = (m) => {
-				if (/^(Алг|Геом|Фіз\.|Хім|Біол|Геогр|Астр|Інф)/.test(m)) return 'purple';
-				if (/^(Укр\. мова|Укр\. літ|Англ|Зар\. літ|Іст|Всесв)/.test(m)) return 'orange';
+				if (/^(Алг|Геом|Фіз$|Хім|Біол|Геогр|Астр|Інф)/.test(m)) return 'purple';
+				if (/^(Укр мова|Укр літ|Англ|Зар літ|Іст|Всесв)/.test(m)) return 'orange';
 				return 'green';
 			};
 
-			let currentPlan = 'A1';
+			let currentPlan = 'Ш1';
 			let currentDay = getCurrentDayId();
 
 			function getCurrentDayId() {
@@ -98,13 +113,18 @@
 
 			const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 
+			function fmt(min) {
+				return min >= 60 ? `${Math.floor(min / 60)} ч ${min % 60} мин` : `${min} мин`;
+			}
+
 			function render() {
 				const container = document.getElementById('schedule-data');
 				container.innerHTML = '';
-				const list = subjects[currentDay] || [];
+				const list = plans[currentPlan][currentDay] || [];
 				const now = new Date();
 				const currentMinutes = now.getHours() * 60 + now.getMinutes();
 				const isToday = currentDay === getCurrentDayId();
+				const nextIdx = bells[currentPlan].findIndex(sl => toMin(sl.split('-')[0]) > currentMinutes);
 
 				list.forEach((m, i) => {
 					const n = i + 1;
@@ -112,23 +132,25 @@
 					const slot = bells[currentPlan][i]; // undefined для 6–8 уроков
 					let html = `<span>${m}</span>`;
 					let isActive = false;
+					let isAsync = false;
 
 					if (slot) {
 						const [start, end] = slot.split('-');
 						const s = toMin(start), e = toMin(end);
 						isActive = isToday && currentMinutes >= s && currentMinutes < e;
-						const isBreak = isToday && currentMinutes < s && currentMinutes >= s - 10;
+						const isBreak = isToday && i === nextIdx && s - currentMinutes <= 180;
 						div.setAttribute('data-time', `${start} — ${end}`);
 						if (isActive) {
 							html += `<div class="timer">До конца: ${e - currentMinutes} мин</div>`;
 						} else if (isBreak) {
-							html += `<div class="timer break">До начала: ${s - currentMinutes} мин</div>`;
+							html += `<div class="timer break">До начала: ${fmt(s - currentMinutes)}</div>`;
 						}
 					} else {
 						div.setAttribute('data-time', 'асинхронно');
+						isAsync = true;
 					}
 
-					div.className = `lesson ${colorOf(m)} ${isActive ? 'active-now' : ''}`;
+					div.className = isAsync ? 'lesson async' : `lesson ${colorOf(m)} ${isActive ? 'active-now' : ''}`;
 					div.setAttribute('data-num', n);
 					div.innerHTML = html;
 					div.onclick = () => toggleTeacher(m);
@@ -174,8 +196,8 @@
 			window.onload = () => {
 				let saved = null;
 				try { saved = localStorage.getItem('currentPlan'); } catch (e) { }
-				// старые значения TP/TI сбрасываются на A1
-				switchPlan(saved && bells[saved] ? saved : 'A1');
+				// старые значения (TP, A1...) сбрасываются на Ш1
+				switchPlan(saved && bells[saved] ? saved : 'Ш1');
 				showDay(currentDay);
 				setInterval(render, 30000);
 			};
